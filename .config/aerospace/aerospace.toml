@@ -100,7 +100,10 @@ alt-slash = 'layout tiles horizontal vertical'
 alt-comma = 'layout accordion horizontal vertical'
 
 # 2x2 グリッドレイアウト (ウィンドウ4つを 2列×2行 に整列)
-alt-g = 'exec-and-forget bash ~/.local/bin/aerospace-layout-2x2.sh'
+alt-g = 'exec-and-forget bash ~/.config/aerospace/layout-2x2.sh'
+
+# zen model (禅モード) 用 (ウィンドウの枠線を非表示にして、ウィンドウの間隔を狭くする)
+alt-z = 'exec-and-forget bash ~/.config/aerospace/zen.sh'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#focus
 alt-h = 'focus left'
@@ -200,6 +203,10 @@ alt-shift-right = 'move-workspace-to-monitor right'
 # See: https://nikitabobko.github.io/AeroSpace/commands#mode
 alt-shift-semicolon = 'mode service'
 
+
+# フルスクリーンモード
+alt-f = 'fullscreen'
+
 # 'service' binding mode declaration.
 # See: https://nikitabobko.github.io/AeroSpace/guide#binding-modes
 [mode.service.binding]
@@ -284,10 +291,10 @@ run = 'move-node-to-workspace B'
 A = ['^Japan.*', '^DELL.*', 'main']
 W = ['^Japan.*', '^DELL.*', 'main']
 B = ['built-in', '^EV.*', '^U13ZA.*', 'main']
-E = ['^Japan.*', '^U13ZA.*', 'main']
+E = ['^Japan.*', '^U13ZA.*', 'built-in']
 C = ['^PLX.*', '^Japan.*']
 R = ['^PLX.*', '^Japan.*']
-D = ['^EV.*', '^U13ZA.*']
+D = ['built-in', '^U13ZA.*', '^EV.*']
 T = ['^EV.*', '^U13ZA.*']
 N = ['^EV.*', 'secondary']
 S = ['^EV.*', 'built-in']

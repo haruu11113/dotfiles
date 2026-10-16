@@ -22,6 +22,8 @@ dotfiles=(
     ".config/nvim/plugins/vim-vue.rc.vim"
     ".config/nvim/plugins/syntastic-local-eslint.rc.vim"
     ".config/aerospace/aerospace.toml"
+    ".config/aerospace/layout-2x2.sh"
+    ".config/aerospace/zen.sh"
 )
 for f in ${dotfiles[@]}; do
     echo "--- ${f} ---"

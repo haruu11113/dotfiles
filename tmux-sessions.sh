@@ -6,15 +6,18 @@
 
 # ===== 対応表（セッション名|フォルダパス）=====
 # 1行に「セッション名|パス」。# 始まりはコメント。
+# dotfiles|~/work/dotfiles
+# wearos-sensor-kit|~/work/android-os/wearos
 tmux_sessions='
-dotfiles|~/work/dotfiles
-wearos-sensor-kit|~/work/android-os/wearos
 PomoTimerForWearOS|~/work/android-os/PomoTimerForWearOS
 eneact2-beanstalk|~/work/docker/eneact2-beanstalk/backend
 repo|~/work/docker/predict_Detailes/repo
 doctorThesis|~/work/paper/202601_doctor_thesis_haru
 review|~/work/paper/202604_scoping_review_about_supervised_contrastive_learning
-SPReAD|~/work/paper/budget/202606_buget_SPReAD_2nd
+# SPReAD|~/work/paper/budget/202606_buget_SPReAD_2nd
+# MIRU|~/work/paper/202606_MIRU2026_Haru
+Contrastive|~/work/paper/202511_haru_contrastive_confusion
+realtime-har|~/work/realtime-har
 # ここまで 
 '
 # =============================================
