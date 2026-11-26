@@ -1,0 +1,167 @@
+# sway config — .config/aerospace/aerospace.toml の Linux 版
+#
+# AeroSpace は macOS 専用なので、Raspberry Pi OS (Wayland) では i3 互換の sway を使う。
+# キーバインドの並びは aerospace.toml に合わせてあり、違うのは修飾キー ($mod) だけ。
+# 設定を変えたら `swaymsg reload` (または service モードの Esc) で反映される。
+
+# ===== 修飾キー =====
+# Mac から VNC 等で操作すると alt+* は Mac 側の AeroSpace に先に取られてしまうので、
+# ここでは Ctrl+Alt にしている (Mac の alt+h → ラズパイでは ctrl+alt+h)。
+# ラズパイ直結のキーボードだけで使うなら `set $mod Mod1` にすると Mac と完全に同じになる。
+set $mod Control+Mod1
+
+set $term lxterminal
+set $menu wofi --show drun
+
+# ===== 入力 / 出力 =====
+# ~/.config/labwc/environment と同じキーボード設定
+input type:keyboard {
+    xkb_layout jp
+    xkb_model hhk
+}
+
+output * bg #1e1e2e solid_color
+
+# ===== 見た目 (gaps / JankyBorders 相当) =====
+gaps inner 10
+default_border pixel 10
+default_floating_border pixel 10
+#                       border  bg      text    indicator child_border
+client.focused          #00ff00 #00ff00 #000000 #00ff00   #00ff00
+client.focused_inactive #494d64 #494d64 #ffffff #494d64   #494d64
+client.unfocused        #494d64 #494d64 #ffffff #494d64   #494d64
+
+# AeroSpace の default-root-container-orientation = 'auto' / move-mouse monitor-lazy-center
+default_orientation auto
+mouse_warping output
+
+# ===== sway にだけ必要なバインド (macOS では OS 側がやってくれる分) =====
+bindsym $mod+Return exec $term
+bindsym $mod+o exec $menu
+bindsym $mod+Shift+q kill
+floating_modifier Mod1 normal
+
+# ===== mode.main.binding =====
+bindsym $mod+slash layout toggle split
+# accordion に一番近いのは tabbed / stacking
+bindsym $mod+comma layout toggle tabbed stacking
+
+bindsym $mod+g exec ~/.config/sway/layout-2x2.sh
+bindsym $mod+z exec ~/.config/sway/zen.sh
+
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+m fullscreen toggle
+
+# alt-shift-minus / alt-shift-equal (resize smart -50 / +50)。
+# JIS 配列だと "=" の位置が変わるので、キーの物理位置 (keycode 20 = "-", 21 = その右隣) で指定する。
+bindcode $mod+Shift+20 resize shrink width 50 px
+bindcode $mod+Shift+21 resize grow width 50 px
+
+bindsym $mod+1 workspace 1
+bindsym $mod+2 workspace 2
+bindsym $mod+3 workspace 3
+bindsym $mod+4 workspace 4
+bindsym $mod+5 workspace 5
+bindsym $mod+6 workspace 6
+bindsym $mod+7 workspace 7
+bindsym $mod+8 workspace 8
+bindsym $mod+9 workspace 9
+bindsym $mod+a workspace A
+bindsym $mod+b workspace B
+bindsym $mod+c workspace C
+bindsym $mod+d workspace D
+bindsym $mod+e workspace E
+bindsym $mod+n workspace N
+bindsym $mod+r workspace R
+bindsym $mod+s workspace S
+bindsym $mod+t workspace T
+bindsym $mod+w workspace W
+
+bindsym $mod+Shift+1 move container to workspace 1
+bindsym $mod+Shift+2 move container to workspace 2
+bindsym $mod+Shift+3 move container to workspace 3
+bindsym $mod+Shift+4 move container to workspace 4
+bindsym $mod+Shift+5 move container to workspace 5
+bindsym $mod+Shift+6 move container to workspace 6
+bindsym $mod+Shift+7 move container to workspace 7
+bindsym $mod+Shift+8 move container to workspace 8
+bindsym $mod+Shift+9 move container to workspace 9
+bindsym $mod+Shift+a move container to workspace A
+bindsym $mod+Shift+b move container to workspace B
+bindsym $mod+Shift+c move container to workspace C
+bindsym $mod+Shift+d move container to workspace D
+bindsym $mod+Shift+e move container to workspace E
+bindsym $mod+Shift+n move container to workspace N
+bindsym $mod+Shift+r move container to workspace R
+bindsym $mod+Shift+s move container to workspace S
+bindsym $mod+Shift+t move container to workspace T
+bindsym $mod+Shift+w move container to workspace W
+
+bindsym $mod+Tab workspace back_and_forth
+bindsym $mod+Shift+Tab move workspace to output right
+bindsym $mod+Shift+Left move workspace to output left
+bindsym $mod+Shift+Right move workspace to output right
+
+# alt-ctrl-left/right (move-node-to-monitor) は $mod が Ctrl+Alt だと Mac 側の同じキーと
+# ぶつかるので、ここでは , と . に割り当てている。
+bindsym $mod+Shift+comma move container to output left
+bindsym $mod+Shift+period move container to output right
+
+bindsym $mod+Shift+semicolon mode "service"
+
+# ===== mode.service.binding =====
+mode "service" {
+    bindsym Escape mode "default"; reload
+    # reset layout
+    bindsym r exec ~/.config/sway/flatten.sh; mode "default"
+    # floating / tiling の切り替え
+    bindsym f floating toggle; mode "default"
+
+    bindsym h exec ~/.config/sway/join-with.sh left; mode "default"
+    bindsym j exec ~/.config/sway/join-with.sh down; mode "default"
+    bindsym k exec ~/.config/sway/join-with.sh up; mode "default"
+    bindsym l exec ~/.config/sway/join-with.sh right; mode "default"
+    bindsym $mod+Shift+h exec ~/.config/sway/join-with.sh left; mode "default"
+    bindsym $mod+Shift+j exec ~/.config/sway/join-with.sh down; mode "default"
+    bindsym $mod+Shift+k exec ~/.config/sway/join-with.sh up; mode "default"
+    bindsym $mod+Shift+l exec ~/.config/sway/join-with.sh right; mode "default"
+}
+
+# ===== on-window-detected =====
+# アプリの app_id は `swaymsg -t get_tree | jq '.. | objects | .app_id? // empty'` で調べられる。
+assign [app_id="(?i)^(chromium|chromium-browser|firefox|firefox-esr)$"] workspace A
+assign [app_id="(?i)^pcmanfm$"] workspace B
+assign [app_id="(?i)^(slack|discord)$"] workspace D
+assign [class="(?i)^(slack|discord)$"] workspace D
+assign [app_id="(?i)^code(-oss)?$"] workspace W
+assign [class="(?i)^code$"] workspace W
+
+# ===== workspace-to-monitor-force-assignment =====
+# いまはモニタ 1 枚なので未設定。増やしたら `swaymsg -t get_outputs` で名前を調べて
+#   workspace 4 output HDMI-A-1
+# のように書く。
+
+# ===== バー =====
+bar {
+    position top
+    status_command while date +'%m/%d %H:%M'; do sleep 10; done
+    colors {
+        statusline #ffffff
+        background #1e1e2e
+        focused_workspace  #00ff00 #00ff00 #000000
+        inactive_workspace #1e1e2e #1e1e2e #aaaaaa
+    }
+}
+
+# Debian 同梱の設定 (systemd / dbus への環境変数の引き渡しなど)
+include /etc/sway/config.d/*

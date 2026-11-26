@@ -1,5 +1,5 @@
 # sheldon which is plugin manager of zsh
-eval "$(sheldon source)"
+if command -v sheldon >/dev/null 2>&1; then eval "$(sheldon source)"; fi
 
 # =======
 # else
@@ -51,7 +51,7 @@ alias tarunz="tar -xvzfp"
 alias tarz="tar -cvzfp"
 alias -g B='`git branch --all | grep -v HEAD | fzf -m | sed "s/.* //" | sed "s#remotes/[^/]*/##"`'
 alias vim="nvim"
-alias ctags="`brew --prefix`/bin/ctags"
+if command -v brew >/dev/null 2>&1; then alias ctags="`brew --prefix`/bin/ctags"; fi
 alias ghr="gh pr view --web"
 # alias vf="vim \$(fzf)"
 # alias open="xdg-open"
@@ -69,7 +69,7 @@ set shell=/usr/bin/zsh
 export PATH=$HOME/.nodebrew/current/bin:$PATH
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init --path)"
+if command -v pyenv 1>/dev/null 2>&1; then eval "$(pyenv init --path)"; fi
 if command -v pyenv 1>/dev/null 2>&1; then;  eval "$(pyenv init -)"; fi
 
 
@@ -133,14 +133,14 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion
 
 # pyenv
-eval "$(pyenv init -)"
+if command -v pyenv 1>/dev/null 2>&1; then eval "$(pyenv init -)"; fi
 # eval "$(pyenv virtualenv-init -)"
 export LDFLAGS="-L/usr/local/opt/zlib/lib -L/usr/local/opt/bzip2/lib"
 export CPPFLAGS="-I/usr/local/opt/zlib/include -I/usr/local/opt/bzip2/include"
 export PATH="$HOME/.pyenv/bin:$PATH"
 
 # Rust, cargo command
-source $HOME/.cargo/env
+[ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
 
 # The next line updates PATH for the Google Cloud SDK.
 if [ -f '~/google-cloud-sdk/path.zsh.inc' ]; then . '~/google-cloud-sdk/path.zsh.inc'; fi
