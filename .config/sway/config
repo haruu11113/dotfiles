@@ -139,7 +139,6 @@ mode "service" {
 
 # ===== on-window-detected =====
 # アプリの app_id は `swaymsg -t get_tree | jq '.. | objects | .app_id? // empty'` で調べられる。
-assign [app_id="(?i)^(chromium|chromium-browser|firefox|firefox-esr)$"] workspace A
 assign [app_id="(?i)^pcmanfm$"] workspace B
 assign [app_id="(?i)^(slack|discord)$"] workspace D
 assign [class="(?i)^(slack|discord)$"] workspace D
