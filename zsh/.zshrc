@@ -1,3 +1,6 @@
+# Linux では sheldon / nvim を ~/.local/bin に入れている (setup-linux.sh --tools)
+if [[ "$OSTYPE" == linux* ]]; then export PATH="$HOME/.local/bin:$PATH"; fi
+
 # sheldon which is plugin manager of zsh
 if command -v sheldon >/dev/null 2>&1; then eval "$(sheldon source)"; fi
 
