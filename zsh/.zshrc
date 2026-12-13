@@ -13,7 +13,7 @@ HISTSIZE=50000
 SAVEHIST=50000
 export LSCOLORS=gxHxcxdxbxegedabagacad # lsの時に色をつける
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' # 大小文字を区別しない
-PROMPT=" %F{green}pro ( '_') %f %c $ " # プロンプト
+PROMPT=" %F{red}ubuntu-1 ( '_') %f %c $ " # プロンプト
 autoload -U compinit # 補完
 compinit # 補完
 
@@ -165,5 +165,3 @@ test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell
 # Added by Windsurf
 export PATH="~/.codeium/windsurf/bin:$PATH"
 
-# OpenClaw Completion
-source "~/.openclaw/completions/openclaw.zsh"
