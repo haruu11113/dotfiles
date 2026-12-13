@@ -1,8 +1,17 @@
+typeset -U path
 # Linux では sheldon / nvim を ~/.local/bin に入れている (setup-linux.sh --tools)
 if [[ "$OSTYPE" == linux* ]]; then export PATH="$HOME/.local/bin:$PATH"; fi
 
 # sheldon which is plugin manager of zsh
 if command -v sheldon >/dev/null 2>&1; then eval "$(sheldon source)"; fi
+
+# SSH / tmux の異常切断後に残ったマウス・キーボードモードを解除
+_reset_terminal_modes() {
+    [[ -t 1 ]] || return 0
+    printf '\e[?1000l\e[?1002l\e[?1003l\e[?1004l\e[?1006l\e[?1l\e[=0u'
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _reset_terminal_modes
 
 # =======
 # else
@@ -13,7 +22,13 @@ HISTSIZE=50000
 SAVEHIST=50000
 export LSCOLORS=gxHxcxdxbxegedabagacad # lsの時に色をつける
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' # 大小文字を区別しない
-PROMPT=" %F{red}ubuntu-1 ( '_') %f %c $ " # プロンプト
+# ホスト名と顔文字の色を OS で切り替える
+# 色名: black, red, green, yellow, blue, magenta, cyan, white
+if [[ "$OSTYPE" == darwin* ]]; then
+    PROMPT=" %F{green}mac ( '_') %f %c $ "
+else
+    PROMPT=" %F{red}%m ( '_') %f %c $ "
+fi
 autoload -U compinit # 補完
 compinit # 補完
 
@@ -32,8 +47,12 @@ export PATH="/usr/local/bin:$PATH"
 alias tree="tree -NC"
 # alias tree = 'tree -a -I "\.DS_Store|\.git|node_modules|vendor\/bundle" -N'
 alias vim='nvim'
-alias ll='ls -lGF' # lsの時に色をつける
-alias ls='ls -GF' # lsの時に色をつける
+if [[ "$OSTYPE" == linux* ]]; then
+    alias ls='ls --color=auto -F'
+else
+    alias ls='ls -GF'
+fi
+alias ll='ls -l'
 alias g="git"
 alias ts="tmux ls"
 alias ta="tmux a"
@@ -53,7 +72,6 @@ alias vbs="VBoxManage startvm --type headless"
 alias tarunz="tar -xvzfp"
 alias tarz="tar -cvzfp"
 alias -g B='`git branch --all | grep -v HEAD | fzf -m | sed "s/.* //" | sed "s#remotes/[^/]*/##"`'
-alias vim="nvim"
 if command -v brew >/dev/null 2>&1; then alias ctags="`brew --prefix`/bin/ctags"; fi
 alias ghr="gh pr view --web"
 # alias vf="vim \$(fzf)"
@@ -68,12 +86,10 @@ fi
 # =======
 # PATH
 # =======
-set shell=/usr/bin/zsh
 export PATH=$HOME/.nodebrew/current/bin:$PATH
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
-if command -v pyenv 1>/dev/null 2>&1; then eval "$(pyenv init --path)"; fi
-if command -v pyenv 1>/dev/null 2>&1; then;  eval "$(pyenv init -)"; fi
+if command -v pyenv >/dev/null 2>&1; then eval "$(pyenv init -)"; fi
 
 
 
@@ -85,13 +101,13 @@ export FZF_DEFAULT_COMMAND='rg --files --hidden --glob "!.git"'
 export FZF_DEFAULT_OPTS="--height 50% --layout=reverse --border --inline-info --preview 'head -100 {}'"
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
-# cd-fzf-find() {
-#     local DIR=$(find ./ -path '*/\.*' -name .git -prune -o -type d -print 2> /dev/null | fzf +m)
-#     if [ -n "$DIR" ]; then
-#         cd $DIR
-#     fi
-# }
-# alias cdf=cd-fzf-find
+cd-fzf-find() {
+    local dir
+    dir=$(find . -name .git -prune -o -type d -print 2>/dev/null |
+        fzf +m --preview 'ls -A {} | head -100') || return
+    [[ -n "$dir" ]] && cd -- "$dir"
+}
+alias cdf=cd-fzf-find
 
 function vim-fzf-find() {
     local FILE=$(find . -path '*\.*' -name .git -prune -o -name vendor -prune -o -name 'node_modules' -prune -o -name 'storage\/framework' -prune -o -name ".nuxt" -prune -o -type f 2> /dev/null | fzf +m)
@@ -121,26 +137,10 @@ function git-branch() {
 }
 alias gb=git-branch
 
-# =======
-# plugins
-# =======
-# git の補完を効かせる。補完＆エイリアスが追加される
-# zinit ice wait'2'
-# zinit light peterhurford/git-aliases.zsh
-# zinit light zsh-users/zsh-autosuggestions #入力途中に候補をうっすら表示
-# zinit light zsh-users/zsh-history-substring-search #ヒストリの補完を強化する
-
 # nvm
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" # This loads nvm bash_completion
-
-# pyenv
-if command -v pyenv 1>/dev/null 2>&1; then eval "$(pyenv init -)"; fi
-# eval "$(pyenv virtualenv-init -)"
-export LDFLAGS="-L/usr/local/opt/zlib/lib -L/usr/local/opt/bzip2/lib"
-export CPPFLAGS="-I/usr/local/opt/zlib/include -I/usr/local/opt/bzip2/include"
-export PATH="$HOME/.pyenv/bin:$PATH"
 
 # Rust, cargo command
 [ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
@@ -164,4 +164,3 @@ test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell
 
 # Added by Windsurf
 export PATH="~/.codeium/windsurf/bin:$PATH"
-
