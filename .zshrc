@@ -19,6 +19,14 @@ source "$ZPLG_HOME/bin/zplugin.zsh"
 autoload -Uz _zplugin
 (( ${+_comps} )) && _comps[zplugin]=_zplugin
 
+
+# Reset terminal mouse/keyboard modes on prompt (recovers from abnormal SSH/tmux disconnect)
+_reset_terminal_modes() {
+  [[ -t 1 ]] && printf '\e[?1000l\e[?1002l\e[?1003l\e[?1004l\e[?1006l\e[?1l\e[=0u'
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _reset_terminal_modes
+
 # =======
 # else
 # =======

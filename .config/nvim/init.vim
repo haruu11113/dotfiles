@@ -1,4 +1,8 @@
-set shell="/usr/bin/zsh"
+" :! / :terminal / vim-lsp の起動に使うシェル。zsh の場所は Mac (/bin/zsh) と Linux (/usr/bin/zsh) で違うので PATH から探す
+" (set shell="..." と書くと " 以降がコメント扱いになり shell が空になってしまう)
+if executable('zsh')
+  let &shell = exepath('zsh')
+endif
 
 " Ward off unexpected things that your distro might have made, as
 " well as sanely reset options when re-sourcing .vimrc
@@ -190,3 +194,30 @@ nnoremap fp :FZF<CR>
 set wildmenu
 set wildmode=full
 " autocmd BufWritePre <buffer> LspDocumentFormatSync "保存時にフォーマット
+
+"======== markdown ========
+" Space m p: 右に分割して glow で整形表示する (未保存の内容も反映。押し直すと更新、q で閉じる)
+" 'shell' に頼らないよう jobstart にリストで渡している
+function! s:GlowPreview() abort
+  if !executable('glow')
+    echoerr 'glow が見つかりません (brew install glow)'
+    return
+  endif
+  if exists('t:glow_win') && win_id2win(t:glow_win) > 0
+    call nvim_win_close(t:glow_win, v:true)
+  endif
+  let l:src = win_getid()
+  let l:tmp = tempname() . '.md'
+  call writefile(getline(1, '$'), l:tmp)
+  rightbelow vnew
+  setlocal nonumber norelativenumber signcolumn=no bufhidden=wipe
+  let t:glow_win = win_getid()
+  call jobstart(['glow', '-s', 'dark', '-w', string(winwidth(0) - 2), l:tmp],
+        \ {'term': v:true, 'on_exit': {-> delete(l:tmp)}})
+  nnoremap <buffer> <silent> q :close<CR>
+  call win_gotoid(l:src)
+endfunction
+augroup markdown_preview
+  autocmd!
+  autocmd FileType markdown nnoremap <buffer> <silent> <Leader>mp :call <SID>GlowPreview()<CR>
+augroup END

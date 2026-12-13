@@ -12,7 +12,7 @@
 
 A=/opt/homebrew/bin/aerospace
 WIDTH_RATIO=${1:-0.60}   # 画面幅に対する割合
-HEIGHT_RATIO=${2:-0.92}  # 画面高さに対する割合
+HEIGHT_RATIO=${2:-0.99}  # 画面高さに対する割合
 
 IFS='|' read -r WID LAYOUT PID SCREEN <<<"$($A list-windows --focused \
   --format '%{window-id}|%{window-layout}|%{app-pid}|%{monitor-appkit-nsscreen-screens-id}')"

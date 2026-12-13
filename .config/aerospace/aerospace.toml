@@ -273,28 +273,37 @@ run = ['move-node-to-workspace B', 'resize width 1500']
 if.app-id = 'jp.naver.line.mac'
 run = 'move-node-to-workspace B'
 
-# [[on-window-detected]]
-# if.app-id = 'com.googlecode.iterm2'
-# run = 'layout floating'
+[[on-window-detected]]
+if.app-id = 'com.googlecode.iterm2'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+if.app-id = 'com.anthropic.claudefordesktop'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+if.app-id = 'com.openai.codex'
+run = 'move-node-to-workspace 2'
+
 
 # メインモニターにワークスペース1, 2, 3を割り当て
 [workspace-to-monitor-force-assignment]
 1 = ['^Japan.*', '^DELL.*', 'main']
 2 = ['^Japan.*', '^DELL.*', 'main']
 3 = ['^Japan.*', '^DELL.*', 'main']
-4 = ['^PLX.*', '^U13ZA.*']
-5 = ['^PLX.*', 'secondary']
-6 = ['^PLX.*', 'secondary']
-7 = 'built-in'
-8 = ['^EV.*', 'secondary']
-9 = ['^EV.*', 'secondary']
+4 = ['^PLX.*', '^Japan.*', '^U13ZA.*']
+5 = ['^PLX.*', '^Japan.*', '^U13ZA.*']
+6 = ['^PLX.*', '^Japan.*', '^U13ZA.*']
+7 = ['^EV.*', '^U13ZA.*', 'secondary']
+8 = ['^EV.*', '^U13ZA.*', 'secondary']
+9 = ['^EV.*', '^U13ZA.*', 'secondary']
 A = ['^Japan.*', '^DELL.*', 'main']
 W = ['^Japan.*', '^DELL.*', 'main']
-B = ['built-in', '^EV.*', '^U13ZA.*', 'main']
-E = ['^Japan.*', '^U13ZA.*', 'built-in']
-C = ['^PLX.*', '^Japan.*']
-R = ['^PLX.*', '^Japan.*']
-D = ['built-in', '^U13ZA.*', '^EV.*']
-T = ['^EV.*', '^U13ZA.*']
-N = ['^EV.*', 'secondary']
-S = ['^EV.*', 'built-in']
+E = ['^Japan.*', '^DELL.*', 'main']
+C = ['^PLX.*', '^Japan.*', '^U13ZA.*']
+R = ['^PLX.*', '^Japan.*', '^U13ZA.*']
+S = ['^PLX.*', '^Japan.*', '^U13ZA.*']
+N = ['^PLX.*', '^Japan.*', '^U13ZA.*']
+D = ['^EV.*', '^U13ZA.*', 'secondary']
+T = ['^EV.*', '^U13ZA.*', 'secondary']
+B = ['^EV.*', '^U13ZA.*', 'secondary']
